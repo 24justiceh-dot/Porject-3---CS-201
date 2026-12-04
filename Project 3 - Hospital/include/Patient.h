@@ -26,25 +26,25 @@ public:
     PatientStatus getStatus() const;
     Doctor* getAssignedDoctor() const;
 
-    // Returns true if the condition level is at the critical maximum.
+    // returns true if condition level is at the critical maximum
     bool isCritical() const;
 
-    // Returns true if the condition level is at the healthy minimum.
+    // returns true if condition level is at the healthy minimum
     bool isHealthy() const;
 
-    // Returns how many ticks the patient has been in the hospital at time now.
+    // returns amount of ticks the patient has
     int waitingTime(int now) const;
 
-    // Raises the condition by one if a waiting patient exceeded the time limit; returns true if it changed.
+    // raises the condition by one if waiting patient exceeded time limit
     bool tryWorsen(int now);
 
-    // Marks the patient as being seen by the given doctor.
+    // marks patient as seen by the given doctor
     void startTreatment(Doctor* doctor, int now);
 
-    // Marks the patient as discharged and fully healthy.
+    // marks patient as discharged/healthy
     void discharge(int now);
 
-    // Returns the status as display text for the visualizer.
+    // returns status as display text for visualizer.
     std::string statusString() const;
 
 private:
