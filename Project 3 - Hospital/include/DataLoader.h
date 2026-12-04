@@ -12,19 +12,19 @@
 
 class DataLoader {
 public:
-    // Reads doctors from a CSV (name,age,dob,skill,shift_start,shift_end)
+    // reads doctors from a CSV (name,age,dob,skill,shift_start,shift_end)
     // returns how many were added
     static std::size_t loadDoctors(const std::string& path, Hospital& hospital);
 
-    // Reads patients from a CSV (name,age,dob,condition,arrival_time,time_limit)
+    // reads patients from a CSV (name,age,dob,condition,arrival_time,time_limit)
     // returns them sorted by arrival time
     static std::vector<std::unique_ptr<Patient>> loadPatients(const std::string& path);
 
 private:
-    // Splits one CSV line into trimmed fields
+    // splits one CSV line into trimmed fields
     static std::vector<std::string> splitLine(const std::string& line);
 
-    // Returns true for blank lines and lines starting with '#'.
+    // returns true for blank lines and lines starting with '#'.
     static bool isSkippable(const std::string& line);
 };
 
