@@ -14,15 +14,15 @@ struct PatientKey {
 
     PatientKey(const std::string& n, int a, const std::string& d) : name(n), age(a), dob(d) {}
 
-    // Builds the key from an existing patient.
+    // builds the key from existing patient
     explicit PatientKey(const Patient& p) : name(p.getName()), age(p.getAge()), dob(p.getDob()) {}
 
-    // Orders keys by name, then age, then date of birth.
+    // orders keys by name, age, date of birth
     bool operator<(const PatientKey& other) const {
         return std::tie(name, age, dob) < std::tie(other.name, other.age, other.dob);
     }
 
-    // Returns true if all three fields match.
+    // returns true if all three fields match
     bool operator==(const PatientKey& other) const {
         return std::tie(name, age, dob) == std::tie(other.name, other.age, other.dob);
     }
@@ -35,15 +35,15 @@ struct DoctorKey {
 
     DoctorKey(const std::string& n, int a, const std::string& d) : name(n), age(a), dob(d) {}
 
-    // Builds the key from an existing doctor.
+    // builds the key from an existing doctor
     explicit DoctorKey(const Doctor& d) : name(d.getName()), age(d.getAge()), dob(d.getDob()) {}
 
-    // Orders keys by name, then age, then date of birth.
+    // orders keys by name, age, date of birth
     bool operator<(const DoctorKey& other) const {
         return std::tie(name, age, dob) < std::tie(other.name, other.age, other.dob);
     }
 
-    // Returns true if all three fields match.
+    // returns true if all three fields match
     bool operator==(const DoctorKey& other) const {
         return std::tie(name, age, dob) == std::tie(other.name, other.age, other.dob);
     }
