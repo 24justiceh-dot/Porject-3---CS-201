@@ -12,41 +12,43 @@
 
 class Simulation {
 public:
-    // Creates a simulation that owns a hospital using the given B-Tree minimum degree.
+    // creates a simulation using B-Tree minimum degree
     explicit Simulation(int btreeDegree = 3);
 
     Hospital& hospital();
     const Hospital& hospital() const;
 
-    // Adds patients that will arrive at their own arrival times, keeping arrivals sorted by time.
+    // adds patients that will arrive at a different times
+    // keeping arrivals sorted by time
     void addArrivals(std::vector<std::unique_ptr<Patient>> arrivals);
 
-    // Runs one time tick: arrivals, worsening, finished treatments, then new assignments.
+    // runs one time tick: arrivals, worsening, finished treatments, and new assignments
     void step();
 
     int getTime() const;
     std::size_t pendingArrivals() const;
 
-    // Returns true when no arrivals remain and nobody is waiting or being treated.
+    // returns true when no arrivals
     bool isFinished() const;
 
-    // Returns the event messages produced by the most recent step.
+    // returns the event messages
     const std::vector<std::string>& getLog() const;
 
 private:
-    // Admits every pending patient whose arrival time has been reached.
+    // admits every pending patient whose arrival time has been reached
     void spawnArrivals();
 
-    // Gives waiting patients past their time limit a worse condition, then rebuilds the queue.
+    // gives waiting patients past their time limit
+    // rebuilds the queue.
     void updateConditions();
 
-    // Discharges patients whose doctors have finished treating them.
+    // discharges patients who are finished being treated
     void completeTreatments();
 
-    // Gives each available doctor the highest priority waiting patient.
+    // gives available doctors highest priority waiting patient
     void assignDoctors();
 
-    // Adds a timestamped message to the current tick's log.
+    // adds a timestamped message to the current ticks
     void logEvent(const std::string& message);
 
     Hospital hospital_;
