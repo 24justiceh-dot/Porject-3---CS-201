@@ -12,14 +12,16 @@
 
 class DataLoader {
 public:
-    // Reads doctors from a CSV (name,age,dob,skill,shift_start,shift_end) into the hospital; returns how many were added.
+    // Reads doctors from a CSV (name,age,dob,skill,shift_start,shift_end)
+    // returns how many were added
     static std::size_t loadDoctors(const std::string& path, Hospital& hospital);
 
-    // Reads patients from a CSV (name,age,dob,condition,arrival_time,time_limit) and returns them sorted by arrival time.
+    // Reads patients from a CSV (name,age,dob,condition,arrival_time,time_limit)
+    // returns them sorted by arrival time
     static std::vector<std::unique_ptr<Patient>> loadPatients(const std::string& path);
 
 private:
-    // Splits one CSV line into trimmed fields.
+    // Splits one CSV line into trimmed fields
     static std::vector<std::string> splitLine(const std::string& line);
 
     // Returns true for blank lines and lines starting with '#'.
