@@ -114,7 +114,7 @@ public:
     V* search(const K& key) const {
         Node* node = root_;
         while (node != nullptr) {
-            // Find the first key
+            // find the first key
             std::size_t i = 0;
             while (i < node->keys.size() && node->keys[i] < key) {
                 ++i;
@@ -128,7 +128,7 @@ public:
                 return nullptr;
             }
 
-            // Otherwise descend into the child that possibly contains key
+            // otherwise descend into the child that possibly contains key
             node = node->children[i];
         }
         return nullptr;
@@ -141,7 +141,7 @@ public:
     bool empty() const { return size_ == 0; }
     int minDegree() const { return t_; }
 
-    // Number of levels in the tree 
+    // number of levels in the tree 
     // 0 if empty, 1 if only the root
     int height() const {
         int h = 0;
@@ -153,7 +153,7 @@ public:
 
     // --------------------------------------------------------
     // forEach
-    // Visits every (key, value) pair in sorted key order
+    // visits every (key, value) pair in sorted key order
     void forEach(const std::function<void(const K&, V&)>& fn) const {
         traverse(root_, fn);
     }
@@ -165,30 +165,30 @@ private:
 
     // --------------------------------------------------------
     // splitChild
-    // Splits the full child parent->children[i]
+    // splits the full child parent->children[i]
     // into two nodes
     
     void splitChild(Node* parent, int i) {
         Node* full = parent->children[i];
         Node* right = new Node(full->leaf);
 
-        // Right sibling takes the upper t-1 keys
+        // right sibling takes the upper t-1 keys
         right->keys.assign(full->keys.begin() + t_, full->keys.end());
         right->values.assign(full->values.begin() + t_, full->values.end());
 
-        // If internal, the right sibling also takes the upper children
+        // if internal, the right sibling also takes the upper children
         if (!full->leaf) {
             right->children.assign(full->children.begin() + t_, full->children.end());
             full->children.erase(full->children.begin() + t_, full->children.end());
         }
 
-        // Save the median, then shrink the left node to the lower t-1 keys
+        // save the median, then shrink the left node to the lower t-1 keys
         K medianKey = full->keys[t_ - 1];
         V medianValue = full->values[t_ - 1];
         full->keys.erase(full->keys.begin() + (t_ - 1), full->keys.end());
         full->values.erase(full->values.begin() + (t_ - 1), full->values.end());
 
-        // Insert the median into the parent and link the new right sibling
+        // insert the median into the parent and link the new right sibling
         parent->keys.insert(parent->keys.begin() + i, medianKey);
         parent->values.insert(parent->values.begin() + i, medianValue);
         parent->children.insert(parent->children.begin() + i + 1, right);
@@ -196,22 +196,22 @@ private:
 
     // --------------------------------------------------------
     // insertNonFull
-    // Inserts into the subtree rooted at node
+    // inserts into the subtree rooted at node
     void insertNonFull(Node* node, const K& key, const V& value) {
-        // Position of the first key
+        // position of the first key
         int i = static_cast<int>(node->keys.size());
         while (i > 0 && key < node->keys[i - 1]) {
             --i;
         }
 
         if (node->leaf) {
-            // Leaf: slide in the new key
+            // leaf: slide in the new key
             node->keys.insert(node->keys.begin() + i, key);
             node->values.insert(node->values.begin() + i, value);
             return;
         }
 
-        // Internal node: split the target child first if full
+        // internal node: split the target child first if full
         if (node->children[i]->isFull(t_)) {
             splitChild(node, i);
             if (node->keys[i] < key) {
@@ -221,7 +221,7 @@ private:
         insertNonFull(node->children[i], key, value);
     }
 
-    // In-order traversal helper for forEach().
+    // in-order traversal helper for forEach().
     void traverse(Node* node, const std::function<void(const K&, V&)>& fn) const {
         if (node == nullptr) return;
         for (std::size_t i = 0; i < node->keys.size(); ++i) {
@@ -231,7 +231,7 @@ private:
         if (!node->leaf) traverse(node->children.back(), fn);
     }
 
-    // Recursively free every node
+    // recursively free every node
 
     void destroy(Node* node) {
         if (node == nullptr) return;
