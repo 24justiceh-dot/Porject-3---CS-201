@@ -24,43 +24,47 @@ public:
     int patientTreeHeight() const;
     int doctorTreeHeight() const;
 
-    // Moves the hospital clock forward by one tick.
+    // advances hospital clock forward
     void advanceClock();
 
-    // Takes ownership of the doctor and indexes it in the doctor B-Tree; returns false if the key exists.
+    // Takes ownership of the doctor and indexes it in the doctor B-Tree
+    // returns false if the key exists
     bool addDoctor(std::unique_ptr<Doctor> doctor);
 
-    // Takes ownership of the patient, indexes it in the patient B-Tree, and queues it; returns false if the key exists.
+    // Takes ownership of the patient, indexes it in the patient B-Tree, and queues it
+    // returns false if the key exists
     bool admitPatient(std::unique_ptr<Patient> patient);
 
-    // Looks up a patient in the patient B-Tree; returns nullptr if not found.
+    // Looks up a patient in the patient B-Tree
+    // returns nullptr if not found
     Patient* findPatient(const PatientKey& key) const;
 
-    // Looks up a doctor in the doctor B-Tree; returns nullptr if not found.
+    // Looks up a doctor in the doctor B-Tree
+    // returns nullptr if not found.
     Doctor* findDoctor(const DoctorKey& key) const;
 
-    // Returns every doctor in sorted key order by walking the doctor B-Tree.
+    // Returns doctors in sorted key order
     std::vector<Doctor*> allDoctors() const;
 
-    // Returns every patient ever admitted in sorted key order by walking the patient B-Tree.
+    // Returns patients ever admitted in sorted key order
     std::vector<Patient*> allPatients() const;
 
-    // Returns the waiting patients from highest to lowest priority without changing the queue.
+    // Returns waiting patients from highest to lowest priority
     std::vector<Patient*> waitingPatients() const;
 
-    // Returns how many patients are waiting.
+    // Returns how many patients are waiting
     std::size_t waitingCount() const;
 
-    // Removes and returns the highest priority waiting patient, or nullptr if none are waiting.
+    // Removes and returns the highest priority waiting patient
     Patient* popNextPatient();
 
-    // Rebuilds the priority queue so it reflects conditions that changed this tick.
+    // Rebuilds the priority queue so it reflects the changed tick
     void rebuildWaitingQueue();
 
-    // Records a patient as discharged so the visualizer can list them.
+    // Records patient as discharged so the visualizer can list them
     void recordDischarge(Patient* patient);
 
-    // Returns the patients discharged so far in discharge order.
+    // Returns the patients discharged
     const std::vector<Patient*>& dischargedPatients() const;
 
 private:
